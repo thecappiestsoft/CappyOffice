@@ -15,6 +15,7 @@ from xml.dom import minidom
 APPS = {  # przestrzeń nazw i szablony do sprawdzenia
     'KapiMindMap': ('MM', ['lesson', 'swot']), 'KapiMockup': ('KM', ['mobile', None]), 'KapiPlanner': ('KP', ['school', None]),
     'KapiSimGraph': ('KG', ['cities', 'endab']), 'KapiSimLogic': ('KL', ['full', None]),
+    'KapiDiagram': ('KD', ['strony', 'klasy']),
 }
 VARIANTS = [('pl', {'mono': False, 'title': True, 'paper': 'a4', 'orient': 'auto', 'transparent': False}),
             ('en', {'mono': True, 'title': False, 'paper': 'fit', 'orient': 'portrait', 'transparent': True})]
@@ -47,7 +48,10 @@ def dump(app_dir, out):
         for lang, opts in VARIANTS:
             for tpl in tpls:
                 pg.goto(f'http://127.0.0.1:{srv.server_address[1]}/index.html?nostart=1&lang={lang}'); pg.wait_for_function(f'() => {ns}.io && {ns}.io.formats && {ns}.app && {ns}.P'); pg.wait_for_timeout(300)
-                name = pg.evaluate(f"(id) => {{ __seed(); {ns}.app.setLang('{lang}'); const t = id ? {ns}.template(id) : {ns}.TEMPLATES[{ns}.TEMPLATES.length - 1]; {ns}.app.newProject(t); return t.id; }}", tpl); pg.wait_for_timeout(200)
+                if ns == 'KD':
+                    pg.evaluate("""([l, id]) => { __seed(); KD.app.setLang(l); const T = m => KD.MOD[m].templates; if (id === 'klasy') return KD.app.newProject('uml', T('uml')[0]);
+                      KD.app.newProject('er', T('er')[0]); for (const [m, i] of [['uml', 2], ['flow', 4], ['net', 0]]) KD.ui.addPage(m, T(m)[i]); KD.P.cur = 0; KD.ui.renderAll(); }""", [lang, tpl]); name = tpl
+                else: name = pg.evaluate(f"(id) => {{ __seed(); {ns}.app.setLang('{lang}'); const t = id ? {ns}.template(id) : {ns}.TEMPLATES[{ns}.TEMPLATES.length - 1]; {ns}.app.newProject(t); return t.id; }}", tpl); pg.wait_for_timeout(200)
                 if ns == 'KG': pg.evaluate("() => { if (!KG.isAuto()) KG.ui.runAlgo(); KG.player.pause(); KG.player.goto(KG.player.frames.length - 1); }")
                 for fid in pg.evaluate(f'() => {ns}.io.formats().map(f => f.id)') + ['druk']:
                     o = dict(opts, scale=1, quality=.9, all=True, what='all', view='both', frame=True)
@@ -70,6 +74,8 @@ def compare(a, b):
         if x[:2] == y[:2] == b'PK':
             zx, zy = zipfile.ZipFile(os.path.join(a, f)), zipfile.ZipFile(os.path.join(b, f)); nx, ny = set(zx.namelist()), set(zy.namelist())
             what += '; ' + ', '.join(sorted(nx ^ ny) + [n for n in sorted(nx & ny) if zx.read(n) != zy.read(n)])
+            tx = lambda z: re.findall(r'<(?:w|a):t(?: [^>]*)?>([^<]*)<', ''.join(z.read(n).decode('utf-8') for n in sorted(z.namelist()) if re.match(r'word/document|ppt/slides/slide', n)))
+            if f.endswith(('.docx', '.pptx')): what += '; TEKST TAKI SAM' if tx(zx) == tx(zy) else f'; TEKST RÓŻNY: {sorted(set(tx(zx)) ^ set(tx(zy)))}'
         diff.append(f'{f}: {what}')
     print(f'{os.path.basename(os.path.abspath(a))}: identyczne {same}, różne {len(diff)}'); [print('  ≠', d) for d in diff]; return not diff
 

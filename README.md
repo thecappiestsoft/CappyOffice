@@ -19,7 +19,7 @@ const plik = office.docx('Plan', [{ k: 'h1', text: 'Plan' }, { k: 'table', head:
 
 ## Kto używa
 
-KapiMindMap, KapiMockup, KapiPlanner, KapiSimGraph i KapiSimLogic. Każda aplikacja ma własną kopię w `js/kapi-office.js`, więc działa samodzielnie. Podłączenie i aktualizację opisuje [INTEGRACJA.md](INTEGRACJA.md), a zmiany w wersjach [CHANGELOG.md](CHANGELOG.md).
+KapiMindMap, KapiMockup, KapiPlanner, KapiSimGraph, KapiSimLogic i KapiDiagram. Każda aplikacja ma własną kopię w `js/kapi-office.js`, więc działa samodzielnie. Podłączenie i aktualizację opisuje [INTEGRACJA.md](INTEGRACJA.md), a zmiany w wersjach [CHANGELOG.md](CHANGELOG.md).
 
 ## Pliki
 

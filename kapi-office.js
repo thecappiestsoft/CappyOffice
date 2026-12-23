@@ -1,4 +1,4 @@
-/* KapiOffice 1.0.1 · wspólny eksport aplikacji Kapi: DOCX, PDF, PPTX, XLSX, ZIP, BMP i druk. Bez zależności, działa offline i z file://.
+/* KapiOffice 1.1.0 · wspólny eksport aplikacji Kapi: DOCX, PDF, PPTX, XLSX, ZIP, BMP i druk. Bez zależności, działa offline i z file://.
    https://github.com/thecappiestsoft/KapiOffice · licencja MIT · © 2026 CappySoft.pl
    Ten plik jest kopią modułu. Nie zmieniaj go w aplikacji: popraw KapiOffice i podmień kopię przez tools/podmien.js.
 
@@ -6,7 +6,7 @@
    const { makeZip, readZip } = KapiOffice.zip; */
 'use strict';
 (function (root) {
-const VERSION = '1.0.1';
+const VERSION = '1.1.0';
 const esc = s => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
 const xesc = s => esc(s).replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g, '');
 
@@ -128,7 +128,7 @@ function props(title) {
 }
 
 /* ---------- DOCX: nagłówki, tekst, listy, obrazy i tabele ---------- */
-/** blocks: [{ k: 'h1'|'h2'|'h3'|'p'|'li'|'note', text, lvl } | { k: 'img', png, w, h } | { k: 'pb' }
+/** blocks: [{ k: 'h1'|'h2'|'h3'|'p'|'li'|'note'|'caption', text, lvl } | { k: 'img', png, w, h } | { k: 'pb' }
     | { k: 'table', rows: [[…]], head: true, widths: [ułamki szerokości], fills: [kolor wiersza bez #] }] */
 O.docx = (title, blocks) => {
   const imgs = []; const lang = getLang() === 'en' ? 'en-US' : 'pl-PL';
@@ -139,6 +139,7 @@ O.docx = (title, blocks) => {
     if (b.k === 'h1' || b.k === 'h2' || b.k === 'h3') return `<w:p><w:pPr><w:pStyle w:val="Heading${b.k[1]}"/></w:pPr>${run(b.text)}</w:p>`;
     if (b.k === 'table') { const W = 9638; const cols = Math.max(1, ...b.rows.map(r => r.length)); const cw = b.widths ? b.widths.map(f => Math.round(W * f)) : Array(cols).fill(Math.round(W / cols)); const cell = (txt, i, head, fill) => `<w:tc><w:tcPr><w:tcW w:w="${cw[i] || cw[0]}" w:type="dxa"/>${head ? '<w:shd w:val="clear" w:color="auto" w:fill="FFEDD5"/>' : fill ? `<w:shd w:val="clear" w:color="auto" w:fill="${fill}"/>` : ''}</w:tcPr><w:p><w:pPr><w:spacing w:after="0"/></w:pPr>${run(String(txt == null ? '' : txt), `<w:sz w:val="18"/>${head ? '<w:b/>' : ''}`)}</w:p></w:tc>`; return `<w:tbl><w:tblPr><w:tblW w:w="${W}" w:type="dxa"/><w:tblBorders>${['top', 'left', 'bottom', 'right', 'insideH', 'insideV'].map(k => `<w:${k} w:val="single" w:sz="4" w:space="0" w:color="CBD5E1"/>`).join('')}</w:tblBorders><w:tblCellMar><w:left w:w="80" w:type="dxa"/><w:right w:w="80" w:type="dxa"/></w:tblCellMar></w:tblPr><w:tblGrid>${cw.map(w => `<w:gridCol w:w="${w}"/>`).join('')}</w:tblGrid>${b.rows.map((r, ri) => `<w:tr>${Array.from({ length: cols }, (_, i) => cell(r[i], i, b.head && ri === 0, b.fills && b.fills[ri])).join('')}</w:tr>`).join('')}</w:tbl><w:p/>`; }
     if (b.k === 'li') return `<w:p><w:pPr><w:ind w:left="${360 + (b.lvl || 0) * 360}" w:hanging="240"/><w:spacing w:after="40"/></w:pPr>${run(['•', '◦', '▪', '–'][(b.lvl || 0) % 4] + '\t' + b.text)}</w:p>`;
+    if (b.k === 'caption') return `<w:p><w:pPr><w:jc w:val="center"/></w:pPr>${run(b.text, '<w:i/><w:color w:val="64748B"/><w:sz w:val="18"/>')}</w:p>`;
     if (b.k === 'note') return `<w:p><w:pPr><w:ind w:left="${600 + (b.lvl || 0) * 360}"/><w:spacing w:after="60"/></w:pPr>${run(b.text, '<w:i/><w:color w:val="64748B"/><w:sz w:val="20"/>')}</w:p>`;
     return `<w:p>${run(b.text)}</w:p>`;
   }).join('');

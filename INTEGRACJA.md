@@ -28,6 +28,7 @@
 | `{ k: 'li', text, lvl }` | punkt listy, `lvl` od 0 |
 | `{ k: 'img', png, w, h }` | obraz: bajty PNG i rozmiar w pikselach; za duży jest zmniejszany do strony |
 | `{ k: 'table', rows, head, widths, fills }` | tabela: `head` wyróżnia pierwszy wiersz, `widths` to ułamki szerokości, `fills[i]` to kolor wiersza bez `#` |
+| `{ k: 'caption', text }` | wyśrodkowany podpis pod obrazem |
 | `{ k: 'pb' }` | nowa strona |
 
 **PDF**, `await office.pdf(canvasy, { title, paper, orient })`: canvasy z `office.svgToCanvas(svg, skala)`, `paper` to `a4`, `a3`, `letter` lub `fit`, `orient` to `auto`, `portrait` lub `landscape`.

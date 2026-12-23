@@ -2,6 +2,11 @@
 
 Numer wersji: pierwsza liczba rośnie, gdy aplikacja musi się dostosować, druga przy nowych możliwościach, trzecia przy poprawkach.
 
+## 1.1.0 – 2026-12-23
+
+- DOCX: podpis pod obrazem (`k: 'caption'`), potrzebny w KapiDiagram.
+- `tools/porownaj.py` obsługuje KapiDiagram i sprawdza, czy z DOCX i PPTX nie zniknął tekst.
+
 ## 1.0.1 – 2026-12-23
 
 - PPTX: kolor slajdu jest sprawdzany, zanim trafi do pliku (poprawka bezpieczeństwa przeniesiona z KapiMockup, teraz dla wszystkich aplikacji).

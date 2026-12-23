@@ -53,12 +53,12 @@ const NASTY = 'Żółć & <b> "x" \'y\' \u0001 🙂';
   const big = new Uint8Array(70000).map((_, i) => i); ok(Buffer.from(Z.unb64(Z.b64(big))).equals(Buffer.from(big)), 'base64 dla dużych danych');
 
   console.log('DOCX');
-  const blocks = [{ k: 'h1', text: NASTY }, { k: 'h2', text: 'B' }, { k: 'h3', text: 'C' }, { k: 'p', text: 'akapit' }, { k: 'li', text: 'punkt', lvl: 2 }, { k: 'note', text: 'uwaga' }, { k: 'img', png: PNG, w: 5000, h: 100 }, { k: 'pb' }, { k: 'img', png: PNG, w: 10, h: 10 },
+  const blocks = [{ k: 'h1', text: NASTY }, { k: 'h2', text: 'B' }, { k: 'h3', text: 'C' }, { k: 'p', text: 'akapit' }, { k: 'li', text: 'punkt', lvl: 2 }, { k: 'note', text: 'uwaga' }, { k: 'caption', text: 'Rysunek 1' }, { k: 'img', png: PNG, w: 5000, h: 100 }, { k: 'pb' }, { k: 'img', png: PNG, w: 10, h: 10 },
     { k: 'table', head: true, widths: [.25, .75], fills: [null, 'FEE2E2'], rows: [['a', 'b'], [NASTY, null], ['tylko jedna']] }];
   saved['test.docx'] = pl.docx(NASTY, blocks); let z = await Z.readZip(await bytes(saved['test.docx'])); checkPkg(z, 'DOCX'); let doc = str(z['word/document.xml']);
   ok(doc.includes('Żółć &amp; &lt;b&gt;') && doc.includes('🙂'), 'znaki specjalne i emoji');
   ok((doc.match(/<w:tr>/g) || []).length === 3 && (doc.match(/<w:tc>/g) || []).length === 6 && doc.includes('w:w="2410"') && doc.includes('FFEDD5') && doc.includes('FEE2E2'), 'tabela: wyrównane kolumny, szerokości, nagłówek, kolor wiersza');
-  ok(Math.max(...[...doc.matchAll(/<wp:extent cx="(\d+)"/g)].map(m => +m[1])) <= 6.3 * 914400, 'szeroki obraz mieści się na stronie');
+  ok(Math.max(...[...doc.matchAll(/<wp:extent cx="(\d+)"/g)].map(m => +m[1])) <= 6.3 * 914400, 'szeroki obraz mieści się na stronie'); ok(/<w:jc w:val="center"\/><\/w:pPr><w:r><w:rPr>[^]{0,120}Rysunek 1/.test(doc), 'podpis pod obrazem');
   ok(Buffer.from(z['word/media/map2.png']).equals(PNG), 'obrazy w pliku bez zmian'); ok(str(z['docProps/core.xml']).includes('<dc:creator>KapiTest<'), 'nazwa aplikacji w pliku');
   const st = async () => str((await Z.readZip(await bytes(dyn.docx('x', []))))['word/styles.xml']); const a = await st(); lang = 'en'; ok(a.includes('pl-PL') && (await st()).includes('en-US'), 'język zmienia się w trakcie pracy');
 
