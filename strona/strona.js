@@ -1,9 +1,9 @@
-/* Strona KapiOffice: język i podpowiedź narzędzia do pliku. © 2026 CappySoft.pl, licencja MIT */
+/* Strona CappyOffice: język i podpowiedź narzędzia do pliku. © 2026 CappySoft.pl, licencja MIT */
 (function () {
   'use strict';
   const $ = s => document.querySelector(s), APP = 'https://app.cappysoft.pl/';
-  const TYT = { pl: document.title, en: 'KapiOffice – free office tools for school' };
-  const pamiec = v => { try { if (v) localStorage.setItem('kapioffice.jezyk', v); else return localStorage.getItem('kapioffice.jezyk'); } catch { return null; } };
+  const TYT = { pl: document.title, en: 'CappyOffice – free office tools for school' };
+  const pamiec = v => { try { if (v) localStorage.setItem('cappyoffice.jezyk', v); else return localStorage.getItem('cappyoffice.jezyk'); } catch { return null; } };
   let jezyk = 'pl', ostatni = null; const t = (pl, en) => jezyk === 'en' ? en : pl;
 
   /* Polski tekst jest w HTML, angielski w data-en. */
@@ -17,19 +17,19 @@
   }
 
   /* Rozszerzenie → narzędzia, które naprawdę wczytują taki plik. */
-  const D = 'KapiDiagram', P = 'KapiPlanner', M = 'KapiMindMap', K = 'KapiMockup', B = 'KapiBoard', OBRAZ = [K, B, D], TYP = {
-    kapidiagram: [D], drawio: [D], vsdx: [D], sql: [D], dbml: [D], xmi: [D], uml: [D], graphml: [D], dot: [D], gv: [D], pu: [D], iuml: [D],
-    mmd: [D, M], mermaid: [D], puml: [D, M], plantuml: [D, M], xml: [D, P], kapiplanner: [P], gan: [P], csv: [P, B], tsv: [B], txt: [M, P, D, B], md: [M, D], markdown: [M],
-    kapimindmap: [M], xmind: [M], mm: [M], opml: [M], kapimockup: [K], kapiboard: [B], png: OBRAZ, jpg: OBRAZ, jpeg: OBRAZ, gif: OBRAZ, webp: OBRAZ, svg: OBRAZ, bmp: [K]
+  const D = 'CappyDiagram', P = 'CappyPlanner', M = 'CappyMindMap', K = 'CappyMockup', B = 'CappyBoard', OBRAZ = [K, B, D], TYP = {
+    cappydiagram: [D], kapidiagram: [D], drawio: [D], vsdx: [D], sql: [D], dbml: [D], xmi: [D], uml: [D], graphml: [D], dot: [D], gv: [D], pu: [D], iuml: [D],
+    mmd: [D, M], mermaid: [D], puml: [D, M], plantuml: [D, M], xml: [D, P], cappyplanner: [P], kapiplanner: [P], gan: [P], csv: [P, B], tsv: [B], txt: [M, P, D, B], md: [M, D], markdown: [M],
+    cappymindmap: [M], kapimindmap: [M], xmind: [M], mm: [M], opml: [M], cappymockup: [K], kapimockup: [K], cappyboard: [B], kapiboard: [B], png: OBRAZ, jpg: OBRAZ, jpeg: OBRAZ, gif: OBRAZ, webp: OBRAZ, svg: OBRAZ, bmp: [K]
   };
-  const WKROTCE = { docx: 'KapiDocs', odt: 'KapiDocs', xlsx: 'KapiCells', ods: 'KapiCells', pptx: 'KapiSlides', odp: 'KapiSlides', pdf: 'KapiPDF' };
+  const WKROTCE = { docx: 'CappyDocs', odt: 'CappyDocs', xlsx: 'CappyCells', ods: 'CappyCells', pptx: 'CappySlides', odp: 'CappySlides', pdf: 'CappyPDF' };
   const dodaj = (o, tag, tekst) => { const e = document.createElement(tag); e.textContent = tekst; o.append(e); return e; };
   function pokaz(nazwa) {
     ostatni = nazwa; const w = $('#wynik'), i = nazwa.lastIndexOf('.'), r = i < 0 ? '' : nazwa.slice(i + 1).toLowerCase(); w.textContent = '';
     if (Object.hasOwn(TYP, r)) {
       dodaj(w, 'p', t(`„${nazwa}” wczytasz w tym narzędziu. Otwórz je i upuść tam plik:`, `You can load “${nazwa}” in this tool. Open it and drop the file there:`));
       for (const n of TYP[r]) dodaj(w, 'a', n).href = adres(APP + n + '/');
-    } else if (Object.hasOwn(WKROTCE, r)) dodaj(w, 'p', t(`Do plików .${r} powstaje ${WKROTCE[r]}. Na razie żadne narzędzie Kapi ich nie wczytuje.`, `${WKROTCE[r]} for .${r} files is in the making. No Kapi tool loads them yet.`));
+    } else if (Object.hasOwn(WKROTCE, r)) dodaj(w, 'p', t(`Do plików .${r} powstaje ${WKROTCE[r]}. Na razie żadne narzędzie Cappy ich nie wczytuje.`, `${WKROTCE[r]} for .${r} files is in the making. No Cappy tool loads them yet.`));
     else dodaj(w, 'p', t(`Nie mamy narzędzia do pliku „${nazwa}”.`, `We have no tool for “${nazwa}”.`));
   }
   const pole = $('#plik'), upusc = $('#upusc'); pole.addEventListener('change', () => { if (pole.files[0]) pokaz(pole.files[0].name); pole.value = ''; });
