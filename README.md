@@ -1,4 +1,4 @@
-# KapiOffice
+# CappyOffice
 
 Wspólny eksport aplikacji Kapi do Worda, PDF, PowerPointa i Excela. Jeden plik `kapi-office.js`, zwykły JavaScript bez bibliotek. Działa w przeglądarce offline i z `file://`, a części bez rysowania także w Node.
 
@@ -10,16 +10,16 @@ Wspólny eksport aplikacji Kapi do Worda, PDF, PowerPointa i Excela. Jeden plik 
 | Excel (XLSX): składanie skoroszytu z arkuszy i stylów aplikacji | `office.xlsx({ title, sheets, styles })` |
 | Obrazy: SVG → canvas, PNG, JPG, WebP, BMP | `office.svgToCanvas`, `office.pngBytes`, `office.blob`, `office.bmp` |
 | Druk listy obrazów SVG | `office.print(tytuł, svg, { paper, orient, titles })` |
-| ZIP, CRC32, deflate, base64 | `KapiOffice.zip` |
+| ZIP, CRC32, deflate, base64 | `CappyOffice.zip` |
 
 ```js
-const office = KapiOffice.create({ app: 'KapiPlanner', lang: () => KP.lang });
+const office = CappyOffice.create({ app: 'CappyPlanner', lang: () => KP.lang });
 const plik = office.docx('Plan', [{ k: 'h1', text: 'Plan' }, { k: 'table', head: true, rows: [['Zadanie', 'Dni'], ['Projekt', 3]] }]); // Blob
 ```
 
 ## Kto używa
 
-KapiMindMap, KapiMockup, KapiPlanner, KapiSimGraph, KapiSimLogic i KapiDiagram. Każda aplikacja ma własną kopię w `js/kapi-office.js`, więc działa samodzielnie. Podłączenie i aktualizację opisuje [INTEGRACJA.md](INTEGRACJA.md), a zmiany w wersjach [CHANGELOG.md](CHANGELOG.md).
+CappyMindMap, CappyMockup, CappyPlanner, CappySimGraph, CappySimLogic i CappyDiagram. Każda aplikacja ma własną kopię w `js/kapi-office.js`, więc działa samodzielnie. Podłączenie i aktualizację opisuje [INTEGRACJA.md](INTEGRACJA.md), a zmiany w wersjach [CHANGELOG.md](CHANGELOG.md).
 
 ## Pliki
 
