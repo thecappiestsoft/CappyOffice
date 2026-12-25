@@ -6,7 +6,7 @@ Reszta tego pliku jest dla programistów i opisuje wspólny moduł eksportu.
 
 ## Moduł eksportu
 
-Wspólny eksport aplikacji Kapi do Worda, PDF, PowerPointa i Excela. Jeden plik `kapi-office.js`, zwykły JavaScript bez bibliotek. Działa w przeglądarce offline i z `file://`, a części bez rysowania także w Node.
+Wspólny eksport aplikacji Cappy do Worda, PDF, PowerPointa i Excela. Jeden plik `kapi-office.js`, zwykły JavaScript bez bibliotek. Działa w przeglądarce offline i z `file://`, a części bez rysowania także w Node.
 
 | Co | Funkcja |
 |---|---|

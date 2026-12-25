@@ -2,7 +2,7 @@
 
 ## Nowa aplikacja
 
-1. Wgraj kopię: `node tools/podmien.js ../KapiNowa`. Powstanie `js/kapi-office.js`.
+1. Wgraj kopię: `node tools/podmien.js ../CappyNowa`. Powstanie `js/kapi-office.js`.
 2. W `index.html` wczytaj ją przed pozostałymi skryptami:
    ```html
    <script src="js/kapi-office.js"></script>
@@ -11,7 +11,7 @@
 3. Utwórz `js/office.js`:
    ```js
    'use strict';
-   KN.office = CappyOffice.create({ app: 'KapiNowa', lang: () => KN.lang });
+   KN.office = CappyOffice.create({ app: 'CappyNowa', lang: () => KN.lang });
    ```
    `app` trafia do właściwości plików i do stopki druku. `lang` to `'pl'`, `'en'` albo funkcja, gdy język można przełączyć w trakcie pracy.
 4. ZIP i base64 weź z modułu: `const { makeZip, readZip } = CappyOffice.zip;`
