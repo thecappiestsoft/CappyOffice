@@ -1,5 +1,11 @@
 # KapiOffice
 
+Darmowe narzędzia biurowe dla szkoły. Strona zbioru: `index.html` i folder `strona/`. Gotowe są KapiDiagram, KapiPlanner, KapiMindMap, KapiMockup i KapiBoard; KapiDocs, KapiCells, KapiSlides i KapiPDF są w budowie.
+
+Reszta tego pliku jest dla programistów i opisuje wspólny moduł eksportu.
+
+## Moduł eksportu
+
 Wspólny eksport aplikacji Kapi do Worda, PDF, PowerPointa i Excela. Jeden plik `kapi-office.js`, zwykły JavaScript bez bibliotek. Działa w przeglądarce offline i z `file://`, a części bez rysowania także w Node.
 
 | Co | Funkcja |
@@ -24,6 +30,7 @@ KapiMindMap, KapiMockup, KapiPlanner, KapiSimGraph, KapiSimLogic i KapiDiagram. 
 ## Pliki
 
 - `kapi-office.js`: cały moduł
+- `index.html`, `strona/`, `icon.svg`: strona zbioru narzędzi; polski tekst jest w HTML, angielski w `data-en`
 - `tools/podmien.js`: podmienia kopie w aplikacjach albo sprawdza, czy są aktualne
 - `tools/test.js`: testy bez bibliotek (Node 22+): `node tools/test.js`
 - `tools/porownaj.py`: porównuje pliki eksportowane przez aplikację przed zmianą i po niej (Python, Playwright)
