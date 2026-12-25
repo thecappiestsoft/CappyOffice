@@ -21,7 +21,7 @@ for (const app of apps) {
   const old = fs.existsSync(dst) ? text(dst) : null, ov = old && version(old);
   if (old === SRC) { say(true, `${ov}, aktualna`); continue; }
   if (check) { say(false, old ? `ma ${ov}, najnowsza to ${version(SRC)}` : 'brak js/kapi-office.js'); continue; }
-  if (old && !force && SUMS[ov] !== sum(old)) { say(false, `kopia ${ov} została zmieniona w aplikacji. Przenieś poprawkę do KapiOffice albo użyj --wymus`); continue; }
+  if (old && !force && SUMS[ov] !== sum(old)) { say(false, `kopia ${ov} została zmieniona w aplikacji. Przenieś poprawkę do CappyOffice albo użyj --wymus`); continue; }
   if (old && !force && newer(ov, version(SRC))) { say(false, `kopia ${ov} jest nowsza niż ${version(SRC)}`); continue; }
   fs.writeFileSync(dst, SRC); say(true, `${old ? ov : 'brak'} → ${version(SRC)}`);
   if (!/src="js\/kapi-office\.js/.test(text(path.join(app, 'index.html')))) console.log('  ! index.html nie wczytuje js/kapi-office.js – zobacz INTEGRACJA.md');

@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-/* Testy KapiOffice (Node 22+, bez bibliotek): node tools/test.js [--zapisz katalog]
+/* Testy CappyOffice (Node 22+, bez bibliotek): node tools/test.js [--zapisz katalog]
    --suma  dopisuje sumę bieżącej wersji do tools/sumy.json (przy wydaniu) */
 const fs = require('fs'), os = require('os'), path = require('path'), zlib = require('zlib'), crypto = require('crypto'), { spawnSync } = require('child_process');
 const ROOT = path.join(__dirname, '..'), FILE = path.join(ROOT, 'kapi-office.js'), SUMS = path.join(__dirname, 'sumy.json');
@@ -37,7 +37,7 @@ const NASTY = 'Żółć & <b> "x" \'y\' \u0001 🙂';
 (async () => {
   const Z = KO.zip, pl = KO.create({ app: 'KapiTest', lang: 'pl' }); let lang = 'pl'; const dyn = KO.create({ app: 'KapiInna', lang: () => lang }); const saved = {};
   console.log('Wersja'); 
-  ok(/^\d+\.\d+\.\d+$/.test(KO.VERSION) && src.startsWith(`/* KapiOffice ${KO.VERSION} `), `numer w nagłówku i w kodzie: ${KO.VERSION}`);
+  ok(/^\d+\.\d+\.\d+$/.test(KO.VERSION) && src.startsWith(`/* CappyOffice ${KO.VERSION} `), `numer w nagłówku i w kodzie: ${KO.VERSION}`);
   ok(fs.readFileSync(path.join(ROOT, 'CHANGELOG.md'), 'utf8').includes(`## ${KO.VERSION} `), 'wersja opisana w CHANGELOG.md');
   ok((fs.existsSync(SUMS) ? JSON.parse(fs.readFileSync(SUMS, 'utf8')) : {})[KO.VERSION] === sum, 'suma w tools/sumy.json');
 

@@ -13,9 +13,9 @@ import sys, os, re, base64, json, zipfile, shutil, subprocess, tempfile, threadi
 from xml.dom import minidom
 
 APPS = {  # przestrzeń nazw i szablony do sprawdzenia
-    'KapiMindMap': ('MM', ['lesson', 'swot']), 'KapiMockup': ('KM', ['mobile', None]), 'KapiPlanner': ('KP', ['school', None]),
-    'KapiSimGraph': ('KG', ['cities', 'endab']), 'KapiSimLogic': ('KL', ['full', None]),
-    'KapiDiagram': ('KD', ['strony', 'klasy']),
+    'CappyMindMap': ('MM', ['lesson', 'swot']), 'CappyMockup': ('KM', ['mobile', None]), 'CappyPlanner': ('KP', ['school', None]),
+    'CappySimGraph': ('KG', ['cities', 'endab']), 'CappySimLogic': ('KL', ['full', None]),
+    'CappyDiagram': ('KD', ['strony', 'klasy']),
 }
 VARIANTS = [('pl', {'mono': False, 'title': True, 'paper': 'a4', 'orient': 'auto', 'transparent': False}),
             ('en', {'mono': True, 'title': False, 'paper': 'fit', 'orient': 'portrait', 'transparent': True})]
