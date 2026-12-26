@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>CappyOffice – darmowe narzędzia biurowe dla szkoły</title>
-<meta name="description" content="Darmowe narzędzia biurowe dla szkoły: diagramy, plany projektów, mapy myśli, makiety i tablica. W przeglądarce, offline, bez konta.">
-<meta property="og:title" content="CappyOffice"><meta property="og:description" content="Darmowe narzędzia biurowe dla szkoły: diagramy, plany projektów, mapy myśli, makiety i tablica. W przeglądarce, offline, bez konta."><meta property="og:type" content="website"><meta property="og:url" content="https://app.cappysoft.pl/CappyOffice/">
+<meta name="description" content="Darmowe narzędzia biurowe dla szkoły: dokumenty, arkusz, prezentacje, PDF, diagramy, plany projektów, mapy myśli, makiety i tablica. W przeglądarce, offline, bez konta.">
+<meta property="og:title" content="CappyOffice"><meta property="og:description" content="Darmowe narzędzia biurowe dla szkoły: dokumenty, arkusz, prezentacje, PDF, diagramy, plany projektów, mapy myśli, makiety i tablica. W przeglądarce, offline, bez konta."><meta property="og:type" content="website"><meta property="og:url" content="https://app.cappysoft.pl/CappyOffice/">
 <link rel="canonical" href="https://app.cappysoft.pl/CappyOffice/">
 <meta name="theme-color" content="#92400e">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
@@ -28,6 +28,10 @@
   <section id="narzedzia" aria-labelledby="h-n">
     <h2 id="h-n" data-en="Ready to use">Gotowe do pracy</h2>
     <ul class="siatka">
+      <li><a class="kafel" style="--k:#1e4e8c" href="https://app.cappysoft.pl/CappyDocs/"><img src="strona/ikony/cappydocs.svg" alt="" width="72" height="72"><span class="tx"><strong>CappyDocs</strong><span data-en="Documents: essays, reports, papers with a bibliography.">Dokumenty: wypracowania, sprawozdania, referaty z bibliografią.</span><small><span data-en="Saves to: ">Zapisuje do: </span>Word, PDF</small></span></a></li>
+      <li><a class="kafel" style="--k:#166534" href="https://app.cappysoft.pl/CappyCells/"><img src="strona/ikony/cappycells.svg" alt="" width="72" height="72"><span class="tx"><strong>CappyCells</strong><span data-en="A spreadsheet that shows where each result comes from.">Arkusz kalkulacyjny, który pokazuje, skąd wziął się wynik.</span><small><span data-en="Saves to: ">Zapisuje do: </span>Excel, LibreOffice, CSV</small></span></a></li>
+      <li><a class="kafel" style="--k:#9a3412" href="https://app.cappysoft.pl/CappySlides/"><img src="strona/ikony/cappyslides.svg" alt="" width="72" height="72"><span class="tx"><strong>CappySlides</strong><span data-en="Presentations with a presenter view.">Prezentacje z widokiem dla prowadzącego.</span><small><span data-en="Saves to: ">Zapisuje do: </span>PowerPoint, PDF, PNG</small></span></a></li>
+      <li><a class="kafel" style="--k:#96132a" href="https://app.cappysoft.pl/CappyPDF/"><img src="strona/ikony/cappypdf.svg" alt="" width="72" height="72"><span class="tx"><strong>CappyPDF</strong><span data-en="Merge, split and reorder PDF pages without uploading files.">Łączenie, dzielenie i układanie stron PDF bez wysyłania plików.</span><small><span data-en="Saves to: ">Zapisuje do: </span>PDF, PNG, TXT</small></span></a></li>
       <li><a class="kafel" style="--k:#4338ca" href="https://app.cappysoft.pl/CappyDiagram/"><img src="strona/ikony/cappydiagram.svg" alt="" width="72" height="72"><span class="tx"><strong>CappyDiagram</strong><span data-en="Database diagrams, UML, flowcharts and computer networks.">Diagramy baz danych, UML, schematy blokowe i sieci komputerowe.</span><small><span data-en="Saves to: ">Zapisuje do: </span>Word, PDF, PowerPoint, Visio, SQL</small></span></a></li>
       <li><a class="kafel" style="--k:#c2410c" href="https://app.cappysoft.pl/CappyPlanner/"><img src="strona/ikony/cappyplanner.svg" alt="" width="72" height="72"><span class="tx"><strong>CappyPlanner</strong><span data-en="Project plans on a Gantt chart and a Kanban board.">Plan projektu na wykresie Gantta i tablicy Kanban.</span><small><span data-en="Saves to: ">Zapisuje do: </span>Word, PDF, PowerPoint, Excel</small></span></a></li>
       <li><a class="kafel" style="--k:#6d28d9" href="https://app.cappysoft.pl/CappyMindMap/"><img src="strona/ikony/cappymindmap.svg" alt="" width="72" height="72"><span class="tx"><strong>CappyMindMap</strong><span data-en="Mind maps for studying, notes and brainstorming.">Mapy myśli do nauki, notatek i burzy mózgów.</span><small><span data-en="Saves to: ">Zapisuje do: </span>Word, PDF, PowerPoint, XMind</small></span></a></li>
@@ -43,15 +47,6 @@
     <h2 id="h-p" data-en="Which tool opens this file?">Czym otworzyć ten plik?</h2>
     <label class="plik" id="upusc"><input type="file" id="plik"><span data-en="Drop a file or click, and we will suggest a tool. We only check the name; the file is not sent anywhere.">Upuść plik albo kliknij, a podpowiemy narzędzie. Sprawdzamy tylko nazwę, plik nigdzie nie jest wysyłany.</span></label>
     <div id="wynik" role="status"></div>
-  </section>
-  <section aria-labelledby="h-w">
-    <h2 id="h-w" data-en="In the making">W budowie</h2>
-    <ul class="siatka">
-      <li class="kafel wkrotce"><img src="strona/ikony/cappydocs.svg" alt="" width="72" height="72"><span class="tx"><strong>CappyDocs <em data-en="coming soon">wkrótce</em></strong><span data-en="Documents: essays, reports, papers with a bibliography.">Dokumenty: wypracowania, sprawozdania, referaty z bibliografią.</span></span></li>
-      <li class="kafel wkrotce"><img src="strona/ikony/cappycells.svg" alt="" width="72" height="72"><span class="tx"><strong>CappyCells <em data-en="coming soon">wkrótce</em></strong><span data-en="A spreadsheet that shows where each result comes from.">Arkusz kalkulacyjny, który pokazuje, skąd wziął się wynik.</span></span></li>
-      <li class="kafel wkrotce"><img src="strona/ikony/cappyslides.svg" alt="" width="72" height="72"><span class="tx"><strong>CappySlides <em data-en="coming soon">wkrótce</em></strong><span data-en="Presentations with a presenter view.">Prezentacje z widokiem dla prowadzącego.</span></span></li>
-      <li class="kafel wkrotce"><img src="strona/ikony/cappypdf.svg" alt="" width="72" height="72"><span class="tx"><strong>CappyPDF <em data-en="coming soon">wkrótce</em></strong><span data-en="Merge, split and reorder PDF pages without uploading files.">Łączenie, dzielenie i układanie stron PDF bez wysyłania plików.</span></span></li>
-    </ul>
   </section>
 </main>
 <footer>

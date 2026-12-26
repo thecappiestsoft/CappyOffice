@@ -1,6 +1,6 @@
 # CappyOffice
 
-Darmowe narzędzia biurowe dla szkoły. Strona zbioru: `index.html` i folder `strona/`. Gotowe są CappyDiagram, CappyPlanner, CappyMindMap, CappyMockup i CappyBoard; CappyDocs, CappyCells, CappySlides i CappyPDF są w budowie.
+Darmowe narzędzia biurowe dla szkoły. Strona zbioru: `index.html` i folder `strona/`. W zbiorze są CappyDocs, CappyCells, CappySlides, CappyPDF, CappyDiagram, CappyPlanner, CappyMindMap, CappyMockup i CappyBoard.
 
 Reszta tego pliku jest dla programistów i opisuje wspólny moduł eksportu.
 

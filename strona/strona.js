@@ -17,19 +17,23 @@
   }
 
   /* Rozszerzenie → narzędzia, które naprawdę wczytują taki plik. */
-  const D = 'CappyDiagram', P = 'CappyPlanner', M = 'CappyMindMap', K = 'CappyMockup', B = 'CappyBoard', OBRAZ = [K, B, D], TYP = {
+  const D = 'CappyDiagram', P = 'CappyPlanner', M = 'CappyMindMap', K = 'CappyMockup', B = 'CappyBoard', W = 'CappyDocs', C = 'CappyCells', S = 'CappySlides', F = 'CappyPDF', OBRAZ = [K, B, D, F], TYP = {
+    docx: [W], cdocs: [W], html: [W], htm: [W], xlsx: [C], xlsm: [C], ods: [C], cappycells: [C], pptx: [S], cslides: [S], pdf: [F], avif: [F],
     cappydiagram: [D], kapidiagram: [D], drawio: [D], vsdx: [D], sql: [D], dbml: [D], xmi: [D], uml: [D], graphml: [D], dot: [D], gv: [D], pu: [D], iuml: [D],
-    mmd: [D, M], mermaid: [D], puml: [D, M], plantuml: [D, M], xml: [D, P], cappyplanner: [P], kapiplanner: [P], gan: [P], csv: [P, B], tsv: [B], txt: [M, P, D, B], md: [M, D], markdown: [M],
-    cappymindmap: [M], kapimindmap: [M], xmind: [M], mm: [M], opml: [M], cappymockup: [K], kapimockup: [K], cappyboard: [B], kapiboard: [B], png: OBRAZ, jpg: OBRAZ, jpeg: OBRAZ, gif: OBRAZ, webp: OBRAZ, svg: OBRAZ, bmp: [K]
+    mmd: [D, M], mermaid: [D], puml: [D, M], plantuml: [D, M], xml: [D, P], cappyplanner: [P], kapiplanner: [P], gan: [P], csv: [C, P, B], tsv: [B], txt: [W, M, P, D, B], md: [W, M, D], markdown: [M],
+    cappymindmap: [M], kapimindmap: [M], xmind: [M], mm: [M], opml: [M], cappymockup: [K], kapimockup: [K], cappyboard: [B], kapiboard: [B], png: OBRAZ, jpg: OBRAZ, jpeg: OBRAZ, gif: OBRAZ, webp: OBRAZ, svg: OBRAZ, bmp: [K, F]
   };
-  const WKROTCE = { docx: 'CappyDocs', odt: 'CappyDocs', xlsx: 'CappyCells', ods: 'CappyCells', pptx: 'CappySlides', odp: 'CappySlides', pdf: 'CappyPDF' };
+  /* Tych formatów nie wczytujemy, ale LibreOffice zapisze je w takim, który wczytamy. */
+  const ZAMIEN = { odt: [W, 'DOCX'], doc: [W, 'DOCX'], rtf: [W, 'DOCX'], xls: [C, 'XLSX'], odp: [S, 'PPTX'], ppt: [S, 'PPTX'] };
   const dodaj = (o, tag, tekst) => { const e = document.createElement(tag); e.textContent = tekst; o.append(e); return e; };
   function pokaz(nazwa) {
     ostatni = nazwa; const w = $('#wynik'), i = nazwa.lastIndexOf('.'), r = i < 0 ? '' : nazwa.slice(i + 1).toLowerCase(); w.textContent = '';
     if (Object.hasOwn(TYP, r)) {
       dodaj(w, 'p', t(`„${nazwa}” wczytasz w tym narzędziu. Otwórz je i upuść tam plik:`, `You can load “${nazwa}” in this tool. Open it and drop the file there:`));
       for (const n of TYP[r]) dodaj(w, 'a', n).href = adres(APP + n + '/');
-    } else if (Object.hasOwn(WKROTCE, r)) dodaj(w, 'p', t(`Do plików .${r} powstaje ${WKROTCE[r]}. Na razie żadne narzędzie Cappy ich nie wczytuje.`, `${WKROTCE[r]} for .${r} files is in the making. No Cappy tool loads them yet.`));
+    } else if (Object.hasOwn(ZAMIEN, r)) {
+      const [n, f] = ZAMIEN[r]; dodaj(w, 'p', t(`Plików .${r} nie wczytujemy. Zapisz ten plik w LibreOffice jako ${f}, a potem otwórz go tutaj:`, `We do not load .${r} files. Save it as ${f} in LibreOffice, then open it here:`)); dodaj(w, 'a', n).href = adres(APP + n + '/');
+    }
     else dodaj(w, 'p', t(`Nie mamy narzędzia do pliku „${nazwa}”.`, `We have no tool for “${nazwa}”.`));
   }
   const pole = $('#plik'), upusc = $('#upusc'); pole.addEventListener('change', () => { if (pole.files[0]) pokaz(pole.files[0].name); pole.value = ''; });

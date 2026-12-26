@@ -28,8 +28,6 @@ a.kafel:hover{transform:translateY(-3px);box-shadow:0 10px 22px #0002}
 .tx{display:flex;flex-direction:column;gap:4px;min-width:0}
 .tx strong{font-size:1.2rem}
 .tx small{font-size:.9rem;color:var(--mu)}
-.wkrotce{border-style:dashed;background:none}
-.wkrotce em{font-style:normal;font-weight:600;font-size:.8rem;border:1px solid var(--mu);color:var(--mu);border-radius:99px;padding:2px 10px;margin-left:6px;white-space:nowrap}
 .szablony{display:flex;flex-wrap:wrap;gap:10px}
 .szablony a{display:flex;align-items:center;gap:10px;min-height:48px;padding:8px 16px 8px 10px;background:var(--pn);border:1px solid var(--ln);border-radius:14px;color:inherit;text-decoration:none}
 .szablony a:hover{border-color:var(--ac)}
