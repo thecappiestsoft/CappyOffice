@@ -41,6 +41,17 @@
   addEventListener('dragover', e => { e.preventDefault(); upusc.classList.add('nad'); }); addEventListener('dragleave', e => { if (!e.relatedTarget) upusc.classList.remove('nad'); });
   addEventListener('drop', e => { e.preventDefault(); upusc.classList.remove('nad'); const f = e.dataTransfer.files[0]; if (f) { pokaz(f.name); $('#wynik').scrollIntoView({ block: 'nearest' }); } });
 
+  /* Te trzy aplikacje otwierają wzór z linku w miejscu ostatniej pracy, więc strona najpierw pyta. Nowsze pytają same. */
+  const PRACA = { CappyPlanner: 'kapiplanner', CappyMindMap: 'kapimindmap', CappyMockup: 'kapimockup' }, okno = $('#pytanie');
+  addEventListener('click', e => {
+    const a = e.target.closest('.gotowce a'), n = a && Object.keys(PRACA).find(k => a.href.startsWith(APP + k + '/')); if (!n) return;
+    let praca = null; try { praca = JSON.parse(localStorage.getItem(PRACA[n] + '.autosave')); } catch { /* brak dostępu albo uszkodzony zapis */ } if (!praca) return;
+    e.preventDefault(); const w = a.textContent; $('#pyt-t').textContent = t('Masz już zaczętą pracę', 'You have unfinished work');
+    okno.querySelector('p').textContent = t(`W ${n} jest otwarty plik „${praca.title || 'bez nazwy'}”. Wzór „${w}” go zastąpi. Jeśli chcesz go zachować, najpierw otwórz go i zapisz na dysku.`, `${n} has “${praca.title || 'untitled'}” open. The “${w}” template will replace it. To keep it, open it first and save it to your disk.`);
+    $('#pyt-moja').textContent = t('Otwórz moją pracę', 'Open my work'); $('#pyt-moja').href = adres(APP + n + '/'); $('#pyt-wzor').textContent = t('Zastąp wzorem', 'Replace with the template'); $('#pyt-wzor').href = a.href; okno.showModal();
+  });
+  $('#pyt-nie').addEventListener('click', () => okno.close());
+
   $('#jezyk').addEventListener('click', () => { const j = t('en', 'pl'); pamiec(j); ustaw(j); });
   const q = new URLSearchParams(location.search).get('lang'), j = q || pamiec() || (/^pl/i.test(navigator.language) ? 'pl' : 'en'); ustaw(j === 'en' ? 'en' : 'pl');
 })();

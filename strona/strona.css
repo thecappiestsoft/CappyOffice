@@ -21,16 +21,24 @@ section{padding-top:36px}
 h2{font-size:1.5rem;margin:0 0 16px}
 ul{list-style:none;margin:0;padding:0}
 .siatka{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:16px}
-.kafel{display:flex;gap:16px;align-items:flex-start;height:100%;padding:18px;background:var(--pn);border:1px solid var(--ln);border-radius:18px;color:inherit;text-decoration:none}
-a.kafel{border-bottom:4px solid var(--k);transition:transform .15s,box-shadow .15s}
-a.kafel:hover{transform:translateY(-3px);box-shadow:0 10px 22px #0002}
-.kafel img{flex:none}
+.kafel{display:flex;flex-direction:column;padding:18px;background:var(--pn);border:1px solid var(--ln);border-bottom:4px solid var(--k);border-radius:18px;transition:box-shadow .15s}
+.kafel:hover{box-shadow:0 10px 22px #0002}
+.apka{display:flex;gap:16px;align-items:flex-start;color:inherit;text-decoration:none}
+.apka:hover strong{text-decoration:underline}
+.apka img{flex:none}
 .tx{display:flex;flex-direction:column;gap:4px;min-width:0}
 .tx strong{font-size:1.2rem}
 .tx small{font-size:.9rem;color:var(--mu)}
-.szablony{display:flex;flex-wrap:wrap;gap:10px}
-.szablony a{display:flex;align-items:center;gap:10px;min-height:48px;padding:8px 16px 8px 10px;background:var(--pn);border:1px solid var(--ln);border-radius:14px;color:inherit;text-decoration:none}
-.szablony a:hover{border-color:var(--ac)}
+.got{margin:16px 0 8px;font-size:.9rem;font-weight:600;color:var(--mu)}
+.gotowce{display:flex;flex-wrap:wrap;gap:8px}
+.gotowce a{display:flex;align-items:center;min-height:36px;padding:4px 12px;background:var(--bg);border:1px solid var(--ln);border-radius:12px;color:inherit;font-size:.95rem;text-decoration:none}
+.gotowce a:hover{border-color:var(--ac);background:var(--h1)}
+#pytanie{max-width:min(460px,92vw);border:0;border-radius:20px;padding:24px;background:var(--pn);color:var(--tx)}
+#pytanie::backdrop{background:#0007}
+#pytanie h2{font-size:1.3rem;margin:0 0 8px}
+#pytanie p{margin:0 0 18px;overflow-wrap:anywhere}
+.rz{display:flex;flex-wrap:wrap;gap:10px}
+.rz :is(a:not(.gl),button){display:inline-flex;align-items:center;min-height:48px;padding:0 18px;border:1px solid var(--ac);border-radius:14px;background:none;color:var(--ac);font:inherit;text-decoration:none;cursor:pointer}
 .plik{display:block;position:relative;border:2px dashed var(--ac);border-radius:18px;padding:30px 20px;text-align:center;background:var(--pn);cursor:pointer}
 .plik input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
 .plik:focus-within{outline:3px solid var(--ac);outline-offset:3px}
@@ -41,4 +49,4 @@ a.kafel:hover{transform:translateY(-3px);box-shadow:0 10px 22px #0002}
 footer{margin-top:48px;padding-top:20px;padding-bottom:28px;border-top:1px solid var(--ln);color:var(--mu);display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 24px}
 footer p{margin:0}
 @media (max-width:620px){.kapi{width:110px;height:110px;align-self:flex-end}.hero{gap:8px;padding-bottom:24px}.hero p{font-size:1.05rem}}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}a.kafel{transition:none}a.kafel:hover{transform:none}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.kafel{transition:none}}
