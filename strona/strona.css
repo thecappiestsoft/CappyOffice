@@ -7,6 +7,10 @@ body{margin:0;font:1.0625rem/1.5 "Segoe UI",system-ui,-apple-system,Roboto,"Noto
 a{color:var(--ac)}
 :focus-visible{outline:3px solid var(--ac);outline-offset:3px;border-radius:8px}
 .skok{position:absolute;left:-999px}.skok:focus{left:12px;top:12px;background:var(--pn);padding:10px 16px;z-index:9}
+/* cappy-a11y v1: link „Przejdź do narzędzi” przenosi fokus na listę, bez ramki wokół całej sekcji */
+#narzedzia:focus{outline:none}
+/* cappy-a11y v1: tryb wymuszonych kolorów (Windows) */
+@media (forced-colors:active){:focus-visible,.plik:focus-within{outline:3px solid CanvasText}}
 .pasek,.hero,main,footer{max-width:1120px;margin:0 auto;padding:0 20px}
 header{background:var(--h1)}
 .pasek{display:flex;justify-content:space-between;align-items:center;padding-top:14px;padding-bottom:6px}
@@ -49,4 +53,5 @@ ul{list-style:none;margin:0;padding:0}
 footer{margin-top:48px;padding-top:20px;padding-bottom:28px;border-top:1px solid var(--ln);color:var(--mu);display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 24px}
 footer p{margin:0}
 @media (max-width:620px){.kapi{width:110px;height:110px;align-self:flex-end}.hero{gap:8px;padding-bottom:24px}.hero p{font-size:1.05rem}}
+@media (max-width:360px){.hero>div{min-width:0}.hero h1{overflow-wrap:anywhere}.kapi{flex:0 1 auto;min-width:0}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.kafel{transition:none}}
