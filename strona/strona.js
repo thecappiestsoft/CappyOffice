@@ -17,11 +17,11 @@
   }
 
   /* Rozszerzenie → narzędzia, które naprawdę wczytują taki plik. */
-  const D = 'CappyDiagram', P = 'CappyPlanner', M = 'CappyMindMap', K = 'CappyMockup', B = 'CappyBoard', W = 'CappyDocs', C = 'CappyCells', S = 'CappySlides', F = 'CappyPDF', OBRAZ = [K, B, D, F], TYP = {
+  const D = 'CappyDiagram', P = 'CappyPlanner', M = 'CappyMindMap', K = 'CappyMockup', B = 'CappyBoard', W = 'CappyDocs', C = 'CappyCells', S = 'CappySlides', F = 'CappyPDF', G = 'CappyPlagiat', OBRAZ = [K, B, D, F], TYP = {
     docx: [W], cdocs: [W], html: [W], htm: [W], xlsx: [C], xlsm: [C], ods: [C], cappycells: [C], pptx: [S], cslides: [S], pdf: [F], avif: [F],
     cappydiagram: [D], kapidiagram: [D], drawio: [D], vsdx: [D], sql: [D], dbml: [D], xmi: [D], uml: [D], graphml: [D], dot: [D], gv: [D], pu: [D], iuml: [D],
     mmd: [D, M], mermaid: [D], puml: [D, M], plantuml: [D, M], xml: [D, P], cappyplanner: [P], kapiplanner: [P], gan: [P], csv: [C, P, B], tsv: [B], txt: [W, M, P, D, B], md: [W, M, D], markdown: [M],
-    cappymindmap: [M], kapimindmap: [M], xmind: [M], mm: [M], opml: [M], cappymockup: [K], kapimockup: [K], cappyboard: [B], kapiboard: [B], png: OBRAZ, jpg: OBRAZ, jpeg: OBRAZ, gif: OBRAZ, webp: OBRAZ, svg: OBRAZ, bmp: [K, F]
+    cappymindmap: [M], kapimindmap: [M], xmind: [M], mm: [M], opml: [M], cappymockup: [K], kapimockup: [K], cappyboard: [B], kapiboard: [B], cappyworkspace: [G], png: OBRAZ, jpg: OBRAZ, jpeg: OBRAZ, gif: OBRAZ, webp: OBRAZ, svg: OBRAZ, bmp: [K, F]
   };
   /* Tych formatów nie wczytujemy, ale LibreOffice zapisze je w takim, który wczytamy. */
   const ZAMIEN = { odt: [W, 'DOCX'], doc: [W, 'DOCX'], rtf: [W, 'DOCX'], xls: [C, 'XLSX'], odp: [S, 'PPTX'], ppt: [S, 'PPTX'] };

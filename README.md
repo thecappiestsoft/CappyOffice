@@ -2,7 +2,7 @@
 
 🌐 **Opis, zrzuty ekranu i wskazówki dla nauczycieli:** [CappyOffice na CappySoft.pl](https://cappysoft.pl/2027/01/01/cappyoffice/)
 
-Darmowe narzędzia biurowe dla szkoły. Strona zbioru: `index.html` i folder `strona/`. W zbiorze są CappyDocs, CappyCells, CappySlides, CappyPDF, CappyDiagram, CappyPlanner, CappyMindMap, CappyMockup i CappyBoard.
+Darmowe narzędzia biurowe dla szkoły. Strona zbioru: `index.html` i folder `strona/`. W zbiorze są CappyDocs, CappyCells, CappySlides, CappyPDF, CappyDiagram, CappyPlanner, CappyMindMap, CappyMockup, CappyBoard i CappyPlagiat.
 
 Reszta tego pliku jest dla programistów i opisuje wspólny moduł eksportu.
 
